@@ -3,176 +3,432 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>適正年収診断ツール</title>
+    <title>スモールビジネス設計図</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap');
         body {
             font-family: 'Kosugi Maru', sans-serif;
-            background-color: #0d1117;
-            color: #c9d1d9;
+            background-color: #f7f7f7;
+            color: #333;
         }
         .main-container {
-            background: #161b22;
-            border: 1px solid #30363d;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
-        .button-gradient {
-            background-image: linear-gradient(90deg, #1f6feb, #4c8cff);
+        .header-bg {
+            /* 緑を基調とした、知性的なグラデーション */
+            background-image: linear-gradient(135deg, #059669 0%, #34d399 100%);
+        }
+        .btn-primary {
+            background-image: linear-gradient(45deg, #059669, #10b981);
+            color: white;
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .button-gradient:hover {
+        .btn-primary:hover {
             transform: translateY(-1px);
-            box-shadow: 0 5px 15px rgba(31, 110, 235, 0.4);
+            box-shadow: 0 5px 15px rgba(5, 150, 105, 0.5);
         }
-        .spinner {
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top: 4px solid #4c8cff;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            animation: spin 1s linear infinite;
+        /* カスタムスタイル: スコア選択肢 */
+        .score-input:checked + label {
+            background-color: #10b981;
+            color: white;
+            box-shadow: 0 2px 5px rgba(16, 185, 129, 0.4);
+            border-color: #059669;
         }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        .score-label {
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s;
         }
-        /* Report styling for emphasis */
-        .report-section {
-            border-left: 4px solid #4c8cff;
-            padding-left: 1rem;
-            margin-top: 1.5rem;
+        .score-label:hover {
+            background-color: #ecfdf5;
+        }
+        /* 結果カード */
+        .result-card {
+            border-left: 5px solid #059669; /* 事業の核感を出す濃い緑 */
+            background-color: #f0fff4; 
+        }
+        .progress-bar-bg {
+            background-color: #e5e7eb;
+            height: 10px;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background-color: #059669;
+            transition: width 1.0s ease-out;
+            height: 100%;
+        }
+        /* スタート画面の無料ツールボタン */
+        .start-tool-btn {
+            background-color: #00B900;
+            box-shadow: 0 4px 15px rgba(0, 185, 0, 0.4);
         }
     </style>
 </head>
-<body class="p-4 flex flex-col items-center justify-center min-h-screen">
+<body class="p-4 flex flex-col items-center min-h-screen">
 
-    <!-- Main Container -->
-    <div class="main-container p-6 sm:p-8 rounded-xl max-w-3xl w-full mx-auto">
-        <header class="text-center mb-8">
-            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-2">
-                あなたの適正年収診断
+    <div class="main-container p-6 sm:p-8 max-w-xl w-full mx-auto my-8">
+        <header class="header-bg p-6 rounded-t-xl text-center -mx-6 -mt-6 mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-wider">
+                 スモールビジネス設計図
             </h1>
-            <p class="text-sm text-gray-400">市場価値に基づいたパーソナライズされた年収レポートをAIが作成します。</p>
+            <p class="text-white text-opacity-80 mt-1">〜あなたの潜在力を収益化するロードマップ〜</p>
         </header>
 
-        <!-- Input Form -->
-        <div class="space-y-6">
-            <!-- 1. 基本情報 -->
-            <div class="bg-[#21262d] p-4 rounded-lg">
-                <h2 class="text-lg font-semibold text-[#4c8cff] mb-3">1. 基本情報</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="age-select" class="block text-sm font-medium mb-1">年齢層</label>
-                        <select id="age-select" class="w-full p-2 rounded-md bg-[#0d1117] border border-[#30363d] text-white focus:ring-blue-500 focus:border-blue-500">
-                            <option value="">選択してください</option>
-                            <option value="20代前半">20代前半</option>
-                            <option value="20代後半">20代後半</option>
-                            <option value="30代前半">30代前半</option>
-                            <option value="30代後半">30代後半</option>
-                            <option value="40代">40代</option>
-                            <option value="50代以上">50代以上</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="experience-select" class="block text-sm font-medium mb-1">職務経験年数</label>
-                        <select id="experience-select" class="w-full p-2 rounded-md bg-[#0d1117] border border-[#30363d] text-white focus:ring-blue-500 focus:border-blue-500">
-                            <option value="">選択してください</option>
-                            <option value="0-3年 (初心者)">0-3年 (初心者)</option>
-                            <option value="4-7年 (中堅)">4-7年 (中堅)</option>
-                            <option value="8-15年 (ベテラン)">8-15年 (ベテラン)</option>
-                            <option value="16年以上 (エキスパート)">16年以上 (エキスパート)</option>
-                        </select>
-                    </div>
-                </div>
+        <div id="start-screen" class="text-center space-y-6">
+            <p class="text-lg leading-relaxed font-semibold">このツールは、あなたの潜在的な強みを**「事業の核となる力」**として診断し、あなたのためのオリジナルのビジネス設計図を作成します。</p>
+            <p class="text-gray-600">全15問。直感に従って正直にお答えください。</p>
+            <button id="start-button" class="btn-primary w-full py-3 rounded-xl font-bold text-xl shadow-lg">
+                診断を開始する (全15問)
+            </button>
+            
+            <!-- ご要望により追加されたボタン (スタート画面) -->
+            <div class="pt-6 border-t border-gray-200 mt-6">
+                <p class="text-lg font-semibold mb-4">この設計図を具体的な収益に変えるための無料ツール</p>
+                <a href="https://lin.ee/IXipnTvE" target="_blank" class="inline-block py-3 px-8 rounded-full font-bold text-white shadow-xl transition-all duration-300 start-tool-btn">
+                    無料ツールはこちらから
+                </a>
             </div>
+            <!-- 追加されたボタン ここまで -->
 
-            <!-- 2. 職務とロケーション -->
-            <div class="bg-[#21262d] p-4 rounded-lg">
-                <h2 class="text-lg font-semibold text-[#4c8cff] mb-3">2. 職務とロケーション</h2>
-                <div class="space-y-4">
-                    <div>
-                        <label for="industry-input" class="block text-sm font-medium mb-1">現在の業界</label>
-                        <input type="text" id="industry-input" placeholder="例: IT/ソフトウェア開発、医療・福祉、金融" class="w-full p-2 rounded-md bg-[#0d1117] border border-[#30363d] text-white placeholder-gray-500 focus:ring-blue-500 focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label for="role-input" class="block text-sm font-medium mb-1">現在の職種・役割</label>
-                        <input type="text" id="role-input" placeholder="例: Webエンジニア、営業マネージャー、経理担当" class="w-full p-2 rounded-md bg-[#0d1117] border border-[#30363d] text-white placeholder-gray-500 focus:ring-blue-500 focus:border-blue-500">
-                    </div>
-                    <div>
-                        <label for="location-input" class="block text-sm font-medium mb-1">勤務地</label>
-                        <input type="text" id="location-input" placeholder="例: 東京都、大阪府、リモート" class="w-full p-2 rounded-md bg-[#0d1117] border border-[#30363d] text-white placeholder-gray-500 focus:ring-blue-500 focus:border-blue-500">
-                    </div>
-                </div>
-            </div>
+        </div>
 
-            <!-- 3. スキルと強み -->
-            <div class="bg-[#21262d] p-4 rounded-lg">
-                <h2 class="text-lg font-semibold text-[#4c8cff] mb-3">3. スキルと強み (複数選択可)</h2>
-                <div class="flex flex-wrap gap-2 text-sm">
-                    <label class="flex items-center space-x-2 bg-[#0d1117] rounded-full px-3 py-1 cursor-pointer hover:bg-[#2c333b]">
-                        <input type="checkbox" name="skills" value="プロジェクト管理能力" class="form-checkbox h-4 w-4 text-blue-500 rounded border-gray-600 focus:ring-blue-500">
-                        <span class="text-gray-300">プロジェクト管理能力</span>
-                    </label>
-                    <label class="flex items-center space-x-2 bg-[#0d1117] rounded-full px-3 py-1 cursor-pointer hover:bg-[#2c333b]">
-                        <input type="checkbox" name="skills" value="英語力/ビジネスレベルの語学力" class="form-checkbox h-4 w-4 text-blue-500 rounded border-gray-600 focus:ring-blue-500">
-                        <span class="text-gray-300">英語力/ビジネスレベルの語学力</span>
-                    </label>
-                    <label class="flex items-center space-x-2 bg-[#0d1117] rounded-full px-3 py-1 cursor-pointer hover:bg-[#2c333b]">
-                        <input type="checkbox" name="skills" value="特定技術の専門知識 (例: AI, Fintech)" class="form-checkbox h-4 w-4 text-blue-500 rounded border-gray-600 focus:ring-blue-500">
-                        <span class="text-gray-300">特定技術の専門知識 (例: AI, Fintech)</span>
-                    </label>
-                    <label class="flex items-center space-x-2 bg-[#0d1117] rounded-full px-3 py-1 cursor-pointer hover:bg-[#2c333b]">
-                        <input type="checkbox" name="skills" value="チーム育成/リーダーシップ経験" class="form-checkbox h-4 w-4 text-blue-500 rounded border-gray-600 focus:ring-blue-500">
-                        <span class="text-gray-300">チーム育成/リーダーシップ経験</span>
-                    </label>
-                    <label class="flex items-center space-x-2 bg-[#0d1117] rounded-full px-3 py-1 cursor-pointer hover:bg-[#2c333b]">
-                        <input type="checkbox" name="skills" value="高いコミュニケーション/交渉力" class="form-checkbox h-4 w-4 text-blue-500 rounded border-gray-600 focus:ring-blue-500">
-                        <span class="text-gray-300">高いコミュニケーション/交渉力</span>
-                    </label>
-                </div>
-                <label for="other-skills" class="block text-sm font-medium mt-3 mb-1">その他の強み</label>
-                <textarea id="other-skills" rows="2" placeholder="例: 簿記一級、マーケティング戦略立案の経験" class="w-full p-2 rounded-md bg-[#0d1117] border border-[#30363d] text-white placeholder-gray-500 focus:ring-blue-500 focus:border-blue-500"></textarea>
+        <div id="quiz-screen" class="hidden space-y-6">
+            <h2 class="text-xl font-bold text-gray-700 mb-4" id="question-header"></h2>
+            <div id="quiz-container" class="space-y-6">
+                <!-- Questions will be loaded here -->
             </div>
             
-            <!-- 4. 働き方 -->
-            <div class="bg-[#21262d] p-4 rounded-lg">
-                <h2 class="text-lg font-semibold text-[#4c8cff] mb-3">4. 希望の働き方</h2>
-                <div class="flex flex-wrap gap-2 text-sm">
-                    <label class="flex items-center space-x-2 bg-[#0d1117] rounded-full px-3 py-1 cursor-pointer hover:bg-[#2c333b]">
-                        <input type="checkbox" name="work_style" value="完全リモートワーク希望" class="form-checkbox h-4 w-4 text-blue-500 rounded border-gray-600 focus:ring-blue-500">
-                        <span class="text-gray-300">完全リモートワーク希望</span>
-                    </label>
-                    <label class="flex items-center space-x-2 bg-[#0d1117] rounded-full px-3 py-1 cursor-pointer hover:bg-[#2c333b]">
-                        <input type="checkbox" name="work_style" value="管理職・マネージャーポジションを志向" class="form-checkbox h-4 w-4 text-blue-500 rounded border-gray-600 focus:ring-blue-500">
-                        <span class="text-gray-300">管理職・マネージャーポジションを志向</span>
-                    </label>
-                    <label class="flex items-center space-x-2 bg-[#0d1117] rounded-full px-3 py-1 cursor-pointer hover:bg-[#2c333b]">
-                        <input type="checkbox" name="work_style" value="副業/兼業が可能であることを重視" class="form-checkbox h-4 w-4 text-blue-500 rounded border-gray-600 focus:ring-blue-500">
-                        <span class="text-gray-300">副業/兼業が可能であることを重視</span>
-                    </label>
+            <div class="flex justify-between items-center pt-4">
+                <p id="progress-text" class="text-sm text-gray-500 font-semibold"></p>
+                <button id="next-button" class="btn-primary py-2 px-8 rounded-full font-bold shadow-md opacity-50 cursor-not-allowed" disabled>
+                    次へ
+                </button>
+                <button id="finish-button" class="btn-primary py-2 px-8 rounded-full font-bold shadow-md hidden">
+                    結果を見る
+                </button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden text-center space-y-8 py-4">
+            <h2 class="text-2xl font-extrabold text-gray-700">診断結果: あなただけの設計図</h2>
+            
+            <!-- メイン設計図要素 -->
+            <div class="result-card p-6 rounded-lg shadow-lg">
+                <p class="text-xl font-bold text-green-700 mb-2"> 事業の核となるエンジン (最も強い力)</p>
+                <p id="main-talent-title" class="text-4xl font-black text-green-900 mb-4"></p>
+                <p id="main-talent-description" class="text-md text-gray-700"></p>
+            </div>
+            
+            <!-- マネタイズ戦略 -->
+            <div id="monetization-strategies" class="bg-yellow-50 p-5 rounded-lg text-left shadow-md border border-yellow-400">
+                <h3 class="text-xl font-bold border-b pb-2 text-yellow-700 mb-4"> ビジネス設計図：マネタイズ戦略TOP3</h3>
+                <div id="monetization-container" class="space-y-4">
+                    <!-- Strategies will be loaded here -->
                 </div>
             </div>
 
-        </div>
+            <!-- スコアグラフ -->
+            <div class="bg-white p-5 rounded-lg shadow-inner">
+                <h3 class="text-xl font-bold mb-4 text-green-700">6つの事業の核となる力 スコア</h3>
+                <div id="score-graph-container" class="space-y-4 text-left">
+                    <!-- Progress bars will be loaded here -->
+                </div>
+            </div>
 
-        <!-- Button -->
-        <div class="flex justify-center mt-8">
-            <button id="diagnose-button" class="button-gradient text-white font-bold py-3 px-12 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center">
-                <span id="button-text">年収を診断する</span>
-                <div id="loading-spinner" class="spinner ml-3 hidden"></div>
-            </button>
-        </div>
-
-        <!-- Result Area -->
-        <div id="result-container" class="mt-10 p-6 rounded-xl bg-[#21262d] border border-[#30363d] hidden">
-            <h2 class="text-2xl font-bold text-[#4c8cff] mb-4 text-center">診断レポート</h2>
-            <div id="report-content" class="text-gray-300 whitespace-pre-wrap">
-                <!-- AI report will be inserted here -->
+            <!-- 事業化アクションヒント -->
+            <div class="bg-gray-100 p-5 rounded-lg text-left shadow-md">
+                <h3 class="text-xl font-bold border-b pb-2 text-green-700 mb-4">⚙️ 上位3つの力を事業化するためのアクション</h3>
+                <div id="ranking-advice-container" class="space-y-6">
+                    <!-- Ranked advice will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="pt-6 border-t border-gray-200">
+                <p class="text-lg font-semibold mb-4">この設計図を具体的な収益に変えるための無料ツール</p>
+                <a href="https://lin.ee/IXipnTvE" target="_blank" class="inline-block py-3 px-8 rounded-full font-bold text-white shadow-xl transition-all duration-300 start-tool-btn">
+                    無料ツールはこちらから
+                </a>
             </div>
         </div>
+
     </div>
 
-    <script type="module" src="script.js"></script>
+    <script>
+        // --- 才能のカテゴリ定義を「事業の核となる力」に再定義 (6種類) ---
+        const BUSINESS_CORE_FORCES = {
+            analysis: { name: "分析・課題特定力", description: "市場のデータや顧客の痛みを深く掘り下げ、真の課題を特定する能力。成功の確率を高める土台を築きます。", action: "ターゲット市場の競合他社を10社リストアップし、それぞれの価格設定と提供価値を詳細に比較する習慣をつけましょう。データドリブンな意思決定が事業を安定させます。" },
+            innovation: { name: "イノベーション・差別化力", description: "既存の枠を破壊し、競合には真似できない独自の提供価値やビジネスモデルを生み出す能力。", action: "毎日、自分の業界とは無関係な成功事例を研究し、「なぜそれが成功したか」を分解し、自分の事業に転用できないか考える時間を設けましょう。異業種の知識が差別化の鍵です。" },
+            empathy: { name: "共感・顧客巻き込み力", description: "顧客の感情や潜在的な願望を理解し、深い信頼関係を築き、ファン化させるコミュニケーション能力。", action: "事業を始める前に、想定顧客5人に対し、無料で徹底的なヒアリングを実施しましょう。彼らが本当に求めているものを知ることが、顧客を巻き込む第一歩です。" },
+            prototyping: { name: "プロトタイピング・高速実行力", description: "完璧を目指さず、アイデアを素早く形にし、市場でテストと改善を繰り返す行動力。", action: "新しいアイデアを思いついたら、まず3日以内に最小限の成果物（ランディングページ、モックアップ等）を作成し、すぐに誰か一人の意見を聞くようにしましょう。スピードが命です。" },
+            structure: { name: "事業構造・収益化力", description: "長期的な収益を確保するため、価格設定、コスト管理、販売チャネルを最適化する設計能力。", action: "提供するサービス・商品の原価と販売価格を明確にし、利益率を常に把握しましょう。また、サブスクリプションなど継続的な収益を生む仕組みを一つ学ぶことから始めましょう。" },
+            sustainability: { name: "持続・危機回復力", description: "予期せぬ市場の変化や資金難に直面しても、冷静に事業を継続させ、教訓に変える強靭な精神力。", action: "毎月の事業の目標値（売上、顧客数）が達成できなかったとき、その原因を感情論ではなく、数字に基づいて分析し、必ず翌月の計画に反映させるルールを作りましょう。" },
+        };
+        
+        // --- マネタイズ戦略 (トップ才能に基づいたランキング) に更新 ---
+        const MONETIZATION_STRATEGIES = {
+            analysis: [
+                { name: "コンサルティング型 (データ主導)", reason: "分析力を活かし、クライアントの隠れた課題をデータで証明し、実行計画を提供します。高単価の契約に結びつきやすいです。" },
+                { name: "ニッチ市場特化型SaaS", reason: "市場の小さな穴を見つけ出し、その課題を解決するシンプルなサブスクリプションサービスを開発します。安定収益に繋がります。" },
+                { name: "リサーチレポート販売", reason: "特定の業界やトレンドに関する深い分析レポートを作成・販売し、情報価値でマネタイズします。知的財産が収益源になります。" }
+            ],
+            innovation: [
+                { name: "ユニークなコミュニティ/有料サロン", reason: "独自のコンセプトや価値観に基づいた集団を作り、月額課金で運営します。熱狂的なファンからの収益が見込めます。" },
+                { name: "クリエイティブ・エージェンシー", reason: "他社にはない斬新な企画や広告戦略を提供することで、高い付加価値報酬を得ます。差別化が競争力の源泉です。" },
+                { name: "体験型ワークショップ/イベント", reason: "アイデアを具体的な体験として提供し、参加費として収益を得ます。参加者の満足度が口コミに繋がります。" }
+            ],
+            empathy: [
+                { name: "コーチング・カウンセリング", reason: "深い共感力で個人の課題解決をサポートし、対価を得ます。顧客との深い信頼関係がリピートや紹介を生みます。" },
+                { name: "カスタマーサクセス代行", reason: "顧客の成功を第一に考え、定着率を高めるサポートを企業に提供します。契約継続率向上に貢献し、長期契約が見込めます。" },
+                { name: "パーソナルスタイリング/コーディネート", reason: "相手の潜在的なニーズやイメージを汲み取り、最適な提案をすることで、信頼ベースのサービスとして成立します。" }
+            ],
+            prototyping: [
+                { name: "ミニマムプロダクト開発（MVP）", reason: "アイデアをすぐにWebサイトやアプリの形で市場に出し、テストしながら改善していくことで、初期のユーザー獲得を急ぎます。" },
+                { name: "オンラインコース・教材販売", reason: "特定のスキルを習得するための教材を素早く作成し、市場の反応を見ながら改訂を重ね、販売します。即時的な収益化が可能です。" },
+                { name: "受託制作（クイックターンアラウンド）", reason: "短納期、低コストで迅速に制作を完了させることで、量をこなすスタイルで収益を上げます。実行力とスピードが評価されます。" }
+            ],
+            structure: [
+                { name: "事業の仕組み化コンサル", reason: "企業の非効率な部分を見抜き、収益最大化の仕組みを設計・導入することで、高額なフィーを得ます。システムの設計が得意です。" },
+                { name: "アフィリエイト・メディア運営", reason: "高い収益性と低コストのメディア構造を作り上げ、広告や商品紹介を効率的に配置し、自動収益を生み出します。仕組みの構築が成功の鍵です。" },
+                { name: "M&A仲介・事業売買サポート", reason: "事業の価値を構造的に理解し、最適な売買戦略を立てることで、成功報酬型の高収益を得られます。" }
+            ],
+            sustainability: [
+                { name: "不況に強いストックビジネス", reason: "景気に左右されにくい日用品やインフラ関連のサービスで、安定した継続的な収益を積み上げます。長期的な視点が重要です。" },
+                { name: "トラブルシューティング・代行", reason: "他の人が諦めるような難しい問題や、予期せぬ事態への対応を専門とし、その解決力に対価を得ます。危機対応力が信頼に繋がります。" },
+                { name: "事業再生/再構築コンサルティング", reason: "困難な状況にある事業を立て直し、持続可能なモデルへと変革させることで、高い報酬を得ます。精神的なタフさが求められます。" }
+            ]
+        };
+
+        // --- 質問データ (15問) を新しいカテゴリに合わせて更新 ---
+        // 各質問のスコアは、回答値 (1-5) に乗算されます。
+        const QUESTIONS = [
+            { text: "あなたが何かを学ぶとき、まず市場のデータや成功事例を徹底的に調査しますか？", scores: { analysis: 5, structure: 2 } }, 
+            { text: "他人が「非常識だ」と感じるような、誰も試していないアイデアを試すことに抵抗がないですか？", scores: { innovation: 5, prototyping: 2 } }, 
+            { text: "顧客の購入行動を考える際、「なぜ買わないのか」よりも「どうすれば心から満足するか」に焦点を当てますか？", scores: { empathy: 5, analysis: 1 } }, 
+            { text: "完璧な計画を立てるよりも、とりあえず動いてみて、失敗から学ぶ方が早いと考えますか？", scores: { prototyping: 5, structure: 1 } }, 
+            { text: "単価が高くても、継続的に安定した収益が得られるビジネスモデルを好みますか？", scores: { structure: 5, analysis: 1 } }, 
+            { text: "事業が炎上したり、大きなクレームが発生したりしても、感情的にならず冷静に対応できますか？", scores: { sustainability: 5 } }, 
+            { text: "目標達成のためのマニュアルや手順書を自分で作成し、それに従って厳密に実行しますか？", scores: { analysis: 3, prototyping: 3 } }, 
+            { text: "市場に出す前に、プロトタイプを少数の顧客に使ってもらい、本音のフィードバックを得ようとしますか？", scores: { prototyping: 4, empathy: 2 } }, 
+            { text: "競合が提供しているサービスを見たとき、「もっとこうすれば売れるのに」という改善点がすぐに見えますか？", scores: { innovation: 4, analysis: 3 } }, 
+            { text: "自分の事業の顧客が、どんな価値観を持ち、どんな生活をしているかを具体的に想像できますか？", scores: { empathy: 4, innovation: 1 } }, 
+            { text: "収入源を一つに頼らず、複数の異なる収益チャネルを持つことを常に意識していますか？", scores: { structure: 4, sustainability: 2 } }, 
+            { text: "計画が崩れたとき、諦めるよりも「この状況をどう乗り切るか」というゲームのように考えられますか？", scores: { sustainability: 4, prototyping: 1 } }, 
+            { text: "顧客が喜んでお金を払ってくれる「ツボ」は、技術や機能よりも感情的な満足だと考えますか？", scores: { empathy: 3, structure: 2 } }, 
+            { text: "流行り廃りに関係なく、10年後も通用する普遍的なビジネスの原則を学び続けたいですか？", scores: { structure: 3, analysis: 2 } }, 
+            { text: "未完成でも、自分のサービスやアイデアを積極的にSNSなどで発信し、周囲の反応を探りますか？", scores: { prototyping: 2, innovation: 3 } }, 
+        ];
+
+        // 最大スコアを計算 (最大の重み5 × 15問 = 75)
+        const MAX_POSSIBLE_SCORE = 75; 
+
+        let currentQuestionIndex = 0;
+        let talentScores = {}; // スコアは talentScores として維持
+        let currentAnswer = null; 
+
+        // --- DOM要素 ---
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const startButton = document.getElementById('start-button');
+        const quizContainer = document.getElementById('quiz-container');
+        const nextButton = document.getElementById('next-button');
+        const finishButton = document.getElementById('finish-button');
+        const progressText = document.getElementById('progress-text');
+        const questionHeader = document.getElementById('question-header');
+        const scoreGraphContainer = document.getElementById('score-graph-container');
+        const rankingAdviceContainer = document.getElementById('ranking-advice-container');
+        const monetizationContainer = document.getElementById('monetization-container'); // 新しいコンテナID
+
+        
+        // --- 初期化 ---
+        const initializeScores = () => {
+            Object.keys(BUSINESS_CORE_FORCES).forEach(key => talentScores[key] = 0);
+        };
+        initializeScores();
+
+        // --- 診断開始 ---
+        startButton.addEventListener('click', () => {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            initializeScores(); 
+            currentQuestionIndex = 0;
+            loadQuestion(currentQuestionIndex);
+        });
+
+        // --- 質問の読み込み ---
+        const loadQuestion = (index) => {
+            const q = QUESTIONS[index];
+            quizContainer.innerHTML = ''; 
+            currentAnswer = null; 
+            nextButton.disabled = true;
+            nextButton.classList.add('opacity-50', 'cursor-not-allowed');
+
+            questionHeader.textContent = `質問 ${index + 1}/${QUESTIONS.length}`;
+
+            // 質問文
+            const questionText = document.createElement('p');
+            questionText.classList.add('text-xl', 'font-semibold', 'p-4', 'bg-green-50', 'rounded-lg', 'border-l-4', 'border-green-500', 'shadow-sm');
+            questionText.textContent = q.text;
+            quizContainer.appendChild(questionText);
+
+            // 選択肢 (1から5のスケール)
+            const scaleLabels = ['全くそう思わない', 'あまりそう思わない', 'どちらとも言えない', 'ややそう思う', '強くそう思う'];
+            const scaleContainer = document.createElement('div');
+            scaleContainer.classList.add('flex', 'justify-between', 'gap-1', 'mt-4', 'p-2', 'bg-white', 'rounded-xl', 'shadow');
+            
+            for (let i = 1; i <= 5; i++) {
+                const inputId = `q${index}-score${i}`;
+                
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `question-${index}`;
+                input.id = inputId;
+                input.value = i;
+                input.classList.add('hidden', 'score-input');
+                
+                const label = document.createElement('label');
+                label.setAttribute('for', inputId);
+                label.classList.add('score-label', 'flex-1', 'text-center', 'py-2', 'px-1', 'rounded-lg', 'cursor-pointer', 'text-xs', 'font-medium', 'flex', 'flex-col', 'items-center');
+                
+                // UX改善: 番号と説明を両方表示
+                label.innerHTML = `<span class="text-lg font-bold">${i}</span><span class="mt-1">${scaleLabels[i - 1]}</span>`;
+
+                // イベントリスナー
+                input.addEventListener('change', () => {
+                    currentAnswer = parseInt(input.value);
+                    nextButton.disabled = false;
+                    nextButton.classList.remove('opacity-50', 'cursor-not-allowed');
+
+                    if (index === QUESTIONS.length - 1) {
+                        nextButton.classList.add('hidden');
+                        finishButton.classList.remove('hidden');
+                    } else {
+                        nextButton.classList.remove('hidden');
+                        finishButton.classList.add('hidden');
+                    }
+                });
+
+                scaleContainer.appendChild(input);
+                scaleContainer.appendChild(label);
+            }
+            quizContainer.appendChild(scaleContainer);
+            
+            // プログレス表示
+            progressText.textContent = `進行度: ${index + 1}/${QUESTIONS.length}問`;
+        };
+
+        // --- スコア計算と次の質問へ ---
+        const processAnswer = (index) => {
+            const q = QUESTIONS[index];
+            if (currentAnswer === null) return;
+
+            // スコアを計算して加算
+            for (const talent in q.scores) {
+                talentScores[talent] += currentAnswer * q.scores[talent];
+            }
+
+            // 次の質問へ
+            currentQuestionIndex++;
+            if (currentQuestionIndex < QUESTIONS.length) {
+                loadQuestion(currentQuestionIndex);
+            } else {
+                showResult();
+            }
+        };
+
+        nextButton.addEventListener('click', () => processAnswer(currentQuestionIndex));
+        finishButton.addEventListener('click', () => processAnswer(currentQuestionIndex));
+
+        // --- 結果表示 ---
+        const showResult = () => {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            
+            // 1. スコアをランキング順にソート
+            const sortedTalents = Object.keys(talentScores).map(key => {
+                // 各才能の最大可能スコアを計算 (その才能を評価する全質問の重みの合計 * 5)
+                let maxScoreForTalent = 0;
+                QUESTIONS.forEach(q => {
+                    if (q.scores[key]) {
+                        maxScoreForTalent += q.scores[key] * 5;
+                    }
+                });
+                
+                // BUSINESS_CORE_FORCES から情報を取り出す
+                const coreForce = BUSINESS_CORE_FORCES[key] || {};
+
+                return {
+                    key: key,
+                    name: coreForce.name,
+                    description: coreForce.description,
+                    action: coreForce.action,
+                    score: talentScores[key],
+                    max: maxScoreForTalent || MAX_POSSIBLE_SCORE // 重みが設定されていない場合のフォールバック
+                };
+            }).sort((a, b) => b.score - a.score);
+
+
+            const mainTalent = sortedTalents[0];
+
+            // 2. 事業の核となるエンジンの表示
+            document.getElementById('main-talent-title').textContent = mainTalent.name;
+            document.getElementById('main-talent-description').textContent = mainTalent.description;
+
+            // 3. スコアグラフの表示
+            scoreGraphContainer.innerHTML = sortedTalents.map(t => {
+                const percentage = Math.round((t.score / t.max) * 100);
+                return `
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-semibold">${t.name}</span>
+                            <span class="text-xs font-bold text-green-700">${t.score}点 / ${t.max}点 (${percentage}%)</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" style="width: ${percentage}%;"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // 4. マネタイズ戦略の表示
+            const mainTalentKey = mainTalent.key;
+            const recs = MONETIZATION_STRATEGIES[mainTalentKey] || [];
+            
+            monetizationContainer.innerHTML = recs.map((rec, index) => {
+                return `
+                    <div class="p-3 bg-white rounded-lg shadow-sm border border-yellow-200">
+                        <h5 class="text-lg font-bold text-yellow-800">
+                            ${index + 1}. ${rec.name}
+                        </h5>
+                        <p class="text-sm text-gray-700 mt-1">
+                            <span class="font-semibold text-gray-800">【採用理由】</span> ${rec.reason}
+                        </p>
+                    </div>
+                `;
+            }).join('');
+
+            // 5. ランキングと具体的な事業化アクションの表示
+            rankingAdviceContainer.innerHTML = sortedTalents.slice(0, 3).map((t, index) => {
+                const rankColor = index === 0 ? 'text-yellow-600' : (index === 1 ? 'text-gray-500' : 'text-amber-700');
+                const rankText = index === 0 ? ' 第1位' : (index === 1 ? ' 第2位' : ' 第3位');
+                
+                return `
+                    <div class="border-b pb-4 last:border-b-0">
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <span class="${rankColor} mr-2">${rankText}</span> - ${t.name}
+                        </h4>
+                        <p class="text-gray-600 text-sm">${t.description}</p>
+                        <div class="mt-2 p-3 bg-white border border-green-200 rounded-md">
+                            <p class="font-semibold text-green-700">事業化のための最初のアクション:</p>
+                            <p class="text-sm text-gray-700 leading-relaxed mt-1">${t.action}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+    </script>
 </body>
 </html>
